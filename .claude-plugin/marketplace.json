@@ -1,0 +1,69 @@
+{
+  "name": "claude-skills-collection",
+  "description": "Skills and plugins I use in Claude, synced from their upstream repos",
+  "owner": {
+    "name": "fureunoir"
+  },
+  "plugins": [
+    {
+      "name": "ponytail",
+      "source": "./plugins/ponytail"
+    },
+    {
+      "name": "unslop",
+      "source": "./plugins/unslop"
+    },
+    {
+      "name": "humanizer",
+      "source": "./plugins/humanizer"
+    },
+    {
+      "name": "impeccable",
+      "source": "./plugins/impeccable"
+    },
+    {
+      "name": "apple-design",
+      "source": "./plugins/apple-design"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "./plugins/ui-ux-pro-max"
+    },
+    {
+      "name": "security-audit",
+      "source": "./plugins/security-audit"
+    },
+    {
+      "name": "cognitive-design",
+      "source": "./plugins/cognitive-design"
+    },
+    {
+      "name": "cognitive-fallacies-guard",
+      "source": "./plugins/cognitive-fallacies-guard"
+    },
+    {
+      "name": "design-evaluation-audit",
+      "source": "./plugins/design-evaluation-audit"
+    },
+    {
+      "name": "visual-storytelling-design",
+      "source": "./plugins/visual-storytelling-design"
+    },
+    {
+      "name": "information-architecture",
+      "source": "./plugins/information-architecture"
+    },
+    {
+      "name": "d3-visualization",
+      "source": "./plugins/d3-visualization"
+    },
+    {
+      "name": "anomaly-fraud-scanner",
+      "source": "./plugins/anomaly-fraud-scanner"
+    },
+    {
+      "name": "focus",
+      "source": "./plugins/focus"
+    }
+  ]
+}
