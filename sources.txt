@@ -16,3 +16,17 @@ d3-visualization            lyndonkl/claude                      skills/d3-visua
 anomaly-fraud-scanner       lyndonkl/claude                      skills/anomaly-fraud-scanner
 focus                       stephenturner/skill-focus           .
 find-skills                 vercel-labs/skills                   skills/find-skills
+golang-concurrency          samber/cc-skills-golang              skills/golang-concurrency
+golang-error-handling       samber/cc-skills-golang              skills/golang-error-handling
+golang-security             samber/cc-skills-golang              skills/golang-security
+golang-testing              samber/cc-skills-golang              skills/golang-testing
+golang-database             samber/cc-skills-golang              skills/golang-database
+rust-best-practices         apollographql/skills                 skills/rust-best-practices
+rust-async-patterns         wshobson/agents                      plugins/systems-programming/skills/rust-async-patterns
+svelte-code-writer          sveltejs/ai-tools                    tools/skills/svelte-code-writer
+svelte-core-bestpractices   sveltejs/ai-tools                    tools/skills/svelte-core-bestpractices
+react-best-practices        vercel-labs/agent-skills             skills/react-best-practices
+flutter-apply-architecture-best-practices flutter/agent-plugins                skills/flutter-apply-architecture-best-practices
+flutter-fix-layout-issues   flutter/agent-plugins                skills/flutter-fix-layout-issues
+differential-review         trailofbits/skills                   plugins/differential-review
+supply-chain-risk-auditor   trailofbits/skills                   plugins/supply-chain-risk-auditor
