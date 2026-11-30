@@ -21,6 +21,20 @@ grep -v '^\s*#' sources.txt | while read -r name repo path; do
     rsync -a --delete --exclude .git "$src/" "$dst/"
   fi
   [ -d "plugins/$name" ] || { echo "$name: plugins/$name missing" >&2; exit 1; }
+  # Wrapped skills get a generated plugin.json: claude.ai skips plugins without one.
+  if [ -f "plugins/$name/skills/$name/SKILL.md" ] && [ "${dst:-}" != "plugins/$name" ]; then
+    python3 -I - "plugins/$name" "$name" "$repo" <<'PY'
+import json, pathlib, sys, yaml
+root, name, repo = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+meta = yaml.safe_load((root / "skills" / name / "SKILL.md").read_text().split("---", 2)[1])
+manifest = {"name": name, "description": " ".join(meta["description"].split())}
+if repo != "-":
+    manifest["homepage"] = f"https://github.com/{repo}"
+(root / ".claude-plugin").mkdir(exist_ok=True)
+(root / ".claude-plugin" / "plugin.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+PY
+  fi
+  dst=
   echo "$name ok"
 done
 
