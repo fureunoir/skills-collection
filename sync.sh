@@ -27,9 +27,12 @@ grep -v '^\s*#' sources.txt | while read -r name repo path; do
 import json, pathlib, sys, yaml
 root, name, repo = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 meta = yaml.safe_load((root / "skills" / name / "SKILL.md").read_text().split("---", 2)[1])
+desc = " ".join(meta["description"].split())
+if len(desc) > 500:  # claude.ai rejects longer plugin descriptions
+    desc = desc[:499].rsplit(" ", 1)[0] + "…"
 manifest = {
     "name": name,
-    "description": " ".join(meta["description"].split()),
+    "description": desc,
     "author": {"name": repo.split("/")[0] if repo != "-" else "fureunoir"},
 }
 if repo != "-":
