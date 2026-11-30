@@ -1,7 +1,7 @@
 # skills-collection
 
 Skills and plugins I use in Claude (Desktop, mobile, Code tab), as one plugin marketplace.
-claude.ai syncs it from this repo (Customize → Plugins → Add → Add marketplace → Add from a repository).
+claude.ai reads it from the GitHub mirror `fureunoir/skills-collection` (Customize → Plugins → Add → Add marketplace → Add from a repository); Gitea push-mirrors there.
 
 - `sources.txt`: where each plugin comes from (upstream GitHub repo and path, or `-` for my own).
 - `plugins/<name>/`: upstream content as is. An upstream plugin is copied whole; a bare skill folder lands in `plugins/<name>/skills/<name>/`. Don't edit third-party ones here, `sync.sh` overwrites them.
@@ -14,6 +14,8 @@ claude.ai syncs it from this repo (Customize → Plugins → Add → Add marketp
 git diff --stat      # read what changed: skills run scripts on this machine
 git commit -am "sync upstream" && git push
 ```
+
+On an Individual claude.ai account the marketplace has no webhook, so a push does not re-sync it (seen 2026-11-30): claude.ai keeps the commit it read when the marketplace was added, and there is no Re-sync or Remove button. Claude Code picks updates up with `claude plugin marketplace update`.
 
 Wrapped skills have no version, so every commit counts as a new one. Upstream plugins with a `version` in `plugin.json` (ponytail, humanizer, impeccable) update only when the author bumps it.
 
