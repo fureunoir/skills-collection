@@ -15,7 +15,7 @@ git diff --stat      # read what changed: skills run scripts on this machine
 git commit -am "sync upstream" && git push
 ```
 
-On an Individual claude.ai account the marketplace has no webhook, so a push does not re-sync it (seen 2026-11-30): claude.ai keeps the commit it read when the marketplace was added, and there is no Re-sync or Remove button. Claude Code picks updates up with `claude plugin marketplace update`.
+On an Individual claude.ai account a push does not re-sync the marketplace (no webhook). After pushing, re-sync by hand: Plugins → `⋯` (top right) → Manage marketplaces → `skills-collection` → `⋯` → Check for updates. New plugins then need Add on their page. Claude Code picks updates up with `claude plugin marketplace update`.
 
 Wrapped skills have no version, so every commit counts as a new one. Upstream plugins with a `version` in `plugin.json` (ponytail, humanizer, impeccable) update only when the author bumps it.
 
