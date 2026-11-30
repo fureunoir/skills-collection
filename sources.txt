@@ -15,3 +15,4 @@ information-architecture    lyndonkl/claude                      skills/informat
 d3-visualization            lyndonkl/claude                      skills/d3-visualization
 anomaly-fraud-scanner       lyndonkl/claude                      skills/anomaly-fraud-scanner
 focus                       stephenturner/skill-focus           .
+find-skills                 vercel-labs/skills                   skills/find-skills
