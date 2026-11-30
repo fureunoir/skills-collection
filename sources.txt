@@ -1,0 +1,17 @@
+# name                      github repo                          path in repo
+# repo "-" = no upstream, skills/<name>/ is edited here by hand.
+ponytail                    DietrichGebert/ponytail              .
+unslop                      heydamir/unslop                      .
+humanizer                   blader/humanizer                     .
+impeccable                  pbakaus/impeccable                   plugin
+apple-design                dickwu/apple-design-skill            .
+ui-ux-pro-max               nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max
+security-audit              cloudflare/security-audit-skill      skills/security-audit
+cognitive-design            lyndonkl/claude                      skills/cognitive-design
+cognitive-fallacies-guard   lyndonkl/claude                      skills/cognitive-fallacies-guard
+design-evaluation-audit     lyndonkl/claude                      skills/design-evaluation-audit
+visual-storytelling-design  lyndonkl/claude                      skills/visual-storytelling-design
+information-architecture    lyndonkl/claude                      skills/information-architecture
+d3-visualization            lyndonkl/claude                      skills/d3-visualization
+anomaly-fraud-scanner       lyndonkl/claude                      skills/anomaly-fraud-scanner
+focus                       stephenturner/skill-focus           .
