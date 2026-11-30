@@ -45,4 +45,4 @@ done
 mkdir -p .claude-plugin
 for n in $names; do
   jq --arg n "$n" '{name: $n, source: ("./plugins/" + $n), description}' "plugins/$n/.claude-plugin/plugin.json"
-done | jq -s '{name: "claude-skills-collection", description: "Skills and plugins I use in Claude, synced from their upstream repos", owner: {name: "fureunoir"}, plugins: .}' > .claude-plugin/marketplace.json
+done | jq -s '{name: "claude-skills-collection", description: "Skills and plugins I use in Claude, synced from their upstream repos", owner: {name: "fureunoir"}, metadata: {version: "1.0.0"}, plugins: .}' > .claude-plugin/marketplace.json

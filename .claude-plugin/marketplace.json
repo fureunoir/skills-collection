@@ -4,6 +4,9 @@
   "owner": {
     "name": "fureunoir"
   },
+  "metadata": {
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "ponytail",
