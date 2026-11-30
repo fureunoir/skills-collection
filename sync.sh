@@ -27,7 +27,11 @@ grep -v '^\s*#' sources.txt | while read -r name repo path; do
 import json, pathlib, sys, yaml
 root, name, repo = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 meta = yaml.safe_load((root / "skills" / name / "SKILL.md").read_text().split("---", 2)[1])
-manifest = {"name": name, "description": " ".join(meta["description"].split())}
+manifest = {
+    "name": name,
+    "description": " ".join(meta["description"].split()),
+    "author": {"name": repo.split("/")[0] if repo != "-" else "fureunoir"},
+}
 if repo != "-":
     manifest["homepage"] = f"https://github.com/{repo}"
 (root / ".claude-plugin").mkdir(exist_ok=True)
@@ -39,5 +43,6 @@ PY
 done
 
 mkdir -p .claude-plugin
-printf '%s\n' $names | jq -R '{name: ., source: ("./plugins/" + .)}' |
-  jq -s '{name: "claude-skills-collection", description: "Skills and plugins I use in Claude, synced from their upstream repos", owner: {name: "fureunoir"}, plugins: .}' > .claude-plugin/marketplace.json
+for n in $names; do
+  jq --arg n "$n" '{name: $n, source: ("./plugins/" + $n), description}' "plugins/$n/.claude-plugin/plugin.json"
+done | jq -s '{name: "claude-skills-collection", description: "Skills and plugins I use in Claude, synced from their upstream repos", owner: {name: "fureunoir"}, plugins: .}' > .claude-plugin/marketplace.json

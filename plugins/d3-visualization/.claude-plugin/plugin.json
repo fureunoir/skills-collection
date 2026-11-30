@@ -1,5 +1,8 @@
 {
   "name": "d3-visualization",
   "description": "Guides creation of custom, interactive data visualizations with D3.js — bar/line/scatter charts, network diagrams, geographic maps, hierarchies, and real-time data updates with zoom/pan/brush interactions and animated transitions. Use when chart libraries (Highcharts, Chart.js) lack the customization needed and you require low-level control over data-driven DOM manipulation, scales, shapes, and layouts. Invoke when user mentions D3, d3.js, custom visualization, force-directed graph, or data-driven SVG.",
+  "author": {
+    "name": "lyndonkl"
+  },
   "homepage": "https://github.com/lyndonkl/claude"
 }

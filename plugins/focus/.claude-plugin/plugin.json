@@ -1,5 +1,8 @@
 {
   "name": "focus",
   "description": "A rigorous, detail-preserving summarization method for academic papers, reports, and long-form documents. Based on the FOCUS workflow (Lin, 2025, Nature Biotechnology). Extracts every key point with specific details and embedded direct quotes, organized section by section, then produces a clean final output with an overview/takeaway. Trigger this skill whenever the user types \"/focus\", says \"summarize with focus\", \"FOCUS summary\", \"use the focus method\", or asks for a thorough/exhaustive/detailed summary of a paper or document that should capture every key insight. Also trigger when the user wants a summary that preserves direct quotes and specific details (e.g., numbers, effect sizes, comparisons) rather than a high-level gloss.",
+  "author": {
+    "name": "stephenturner"
+  },
   "homepage": "https://github.com/stephenturner/skill-focus"
 }

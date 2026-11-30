@@ -7,63 +7,78 @@
   "plugins": [
     {
       "name": "ponytail",
-      "source": "./plugins/ponytail"
+      "source": "./plugins/ponytail",
+      "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions."
     },
     {
       "name": "unslop",
-      "source": "./plugins/unslop"
+      "source": "./plugins/unslop",
+      "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character"
     },
     {
       "name": "humanizer",
-      "source": "./plugins/humanizer"
+      "source": "./plugins/humanizer",
+      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says."
     },
     {
       "name": "impeccable",
-      "source": "./plugins/impeccable"
+      "source": "./plugins/impeccable",
+      "description": "Design fluency for frontend development. 1 skill with 24 commands (/impeccable polish, /impeccable audit, /impeccable critique, etc.) and curated anti-pattern detection."
     },
     {
       "name": "apple-design",
-      "source": "./plugins/apple-design"
+      "source": "./plugins/apple-design",
+      "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX designs using Apple's Human Interface Guidelines. Evaluates accessibility, typography, color, layout, navigation, components, dark mode, Liquid Glass, and visual consistency. Supports screenshots, Figma designs, wireframes, and source code. Provides actionable design recommendations."
     },
     {
       "name": "ui-ux-pro-max",
-      "source": "./plugins/ui-ux-pro-max"
+      "source": "./plugins/ui-ux-pro-max",
+      "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks."
     },
     {
       "name": "security-audit",
-      "source": "./plugins/security-audit"
+      "source": "./plugins/security-audit",
+      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts."
     },
     {
       "name": "cognitive-design",
-      "source": "./plugins/cognitive-design"
+      "source": "./plugins/cognitive-design",
+      "description": "Grounds visual design decisions in cognitive psychology principles — perception, attention, memory, Gestalt grouping, and visual encoding hierarchy — explaining WHY certain designs work. Covers interfaces, data visualizations, educational content, and presentations. Invoke when user mentions cognitive load, visual hierarchy, working memory, preattentive processing, Gestalt principles, encoding hierarchy, or cognitive design pyramid. For design evaluation, use `design-evaluation-audit`. For fallacy prevention, use `cognitive-fallacies-guard`. For data storytelling, use `visual-storytelling-design`."
     },
     {
       "name": "cognitive-fallacies-guard",
-      "source": "./plugins/cognitive-fallacies-guard"
+      "source": "./plugins/cognitive-fallacies-guard",
+      "description": "Detects and prevents visual misleads, cognitive biases, and data integrity violations in visualizations, dashboards, reports, and presentations. Audits charts for honesty, diagnoses misinterpretation causes, and provides specific fixes. Invoke when user mentions chartjunk, misleading chart, truncated axis, data integrity, visual deception, 3D chart problems, cherry-picking data, or needs to audit visualizations for accuracy. For general design evaluation, use `design-evaluation-audit`. For cognitive foundations, use `cognitive-design`."
     },
     {
       "name": "design-evaluation-audit",
-      "source": "./plugins/design-evaluation-audit"
+      "source": "./plugins/design-evaluation-audit",
+      "description": "Systematically evaluates existing designs against cognitive science principles using repeatable checklists, scoring rubrics, and severity-classified fix recommendations. Use when conducting design reviews or critiques, evaluating designs for cognitive alignment, performing quality assurance before launch, diagnosing usability issues, or choosing between design alternatives with objective criteria."
     },
     {
       "name": "visual-storytelling-design",
-      "source": "./plugins/visual-storytelling-design"
+      "source": "./plugins/visual-storytelling-design",
+      "description": "Transforms data into compelling visual narratives by applying narrative structure, annotation techniques, scrollytelling patterns, and honest framing to data journalism, presentations, and infographics. Use when creating data-driven articles or reports, designing infographics with narrative, building scrollytelling experiences, annotating charts to guide interpretation, or when user mentions data storytelling, presentation design, annotated chart, narrative visualization."
     },
     {
       "name": "information-architecture",
-      "source": "./plugins/information-architecture"
+      "source": "./plugins/information-architecture",
+      "description": "Organizes, structures, and labels content so users can find and manage information effectively. Guides through content audits, card sorting, taxonomy design, navigation structure, and tree testing validation. Use when organizing content for digital products, designing navigation systems, restructuring information hierarchies, improving findability, creating taxonomies or metadata schemas, or when users mention information architecture, IA, sitemap, navigation design, content structure, card sorting, tree testing, taxonomy, or findability."
     },
     {
       "name": "d3-visualization",
-      "source": "./plugins/d3-visualization"
+      "source": "./plugins/d3-visualization",
+      "description": "Guides creation of custom, interactive data visualizations with D3.js — bar/line/scatter charts, network diagrams, geographic maps, hierarchies, and real-time data updates with zoom/pan/brush interactions and animated transitions. Use when chart libraries (Highcharts, Chart.js) lack the customization needed and you require low-level control over data-driven DOM manipulation, scales, shapes, and layouts. Invoke when user mentions D3, d3.js, custom visualization, force-directed graph, or data-driven SVG."
     },
     {
       "name": "anomaly-fraud-scanner",
-      "source": "./plugins/anomaly-fraud-scanner"
+      "source": "./plugins/anomaly-fraud-scanner",
+      "description": "Scans transactions for fraud and anomaly signals — duplicate charges within 48 hours, transactions more than 3 standard deviations above a merchant's historical average, first-ever transaction with a new merchant above a high-dollar threshold, and unusual geography or time. Produces severity-tagged alerts with the transaction id, evidence, and a recommended action (call bank, freeze card, dispute, monitor). Use for vigilance scans on every drop, after any large unexplained outflow, or when user mentions fraud check, suspicious charge, anomaly detection, or duplicate charge."
     },
     {
       "name": "focus",
-      "source": "./plugins/focus"
+      "source": "./plugins/focus",
+      "description": "A rigorous, detail-preserving summarization method for academic papers, reports, and long-form documents. Based on the FOCUS workflow (Lin, 2025, Nature Biotechnology). Extracts every key point with specific details and embedded direct quotes, organized section by section, then produces a clean final output with an overview/takeaway. Trigger this skill whenever the user types \"/focus\", says \"summarize with focus\", \"FOCUS summary\", \"use the focus method\", or asks for a thorough/exhaustive/detailed summary of a paper or document that should capture every key insight. Also trigger when the user wants a summary that preserves direct quotes and specific details (e.g., numbers, effect sizes, comparisons) rather than a high-level gloss."
     }
   ]
 }
