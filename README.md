@@ -1,4 +1,4 @@
-# claude-skills-collection
+# skills-collection
 
 Skills and plugins I use in Claude (Desktop, mobile, Code tab), as one plugin marketplace.
 claude.ai syncs it from this repo (Customize → Plugins → Add → Add marketplace → Add from a repository).

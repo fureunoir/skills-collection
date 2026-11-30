@@ -1,5 +1,5 @@
 {
-  "name": "claude-skills-collection",
+  "name": "skills-collection",
   "description": "Skills and plugins I use in Claude, synced from their upstream repos",
   "owner": {
     "name": "fureunoir"
