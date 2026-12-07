@@ -22,3 +22,7 @@ Wrapped skills have no version, so every commit counts as a new one. Upstream pl
 ## Add one
 
 Add a line to `sources.txt` and run `./sync.sh <name>`. For your own skill: line with `-`, put it in `plugins/<name>/skills/<name>/SKILL.md`.
+
+## Antigravity
+
+`sync.sh` also writes `~/.gemini/config/skills.json` (when that folder exists) so Antigravity loads every skill straight from this checkout. Hooks and slash commands of the plugins don't carry over.

@@ -49,3 +49,9 @@ mkdir -p .claude-plugin
 for n in $names; do
   jq --arg n "$n" '{name: $n, source: ("./plugins/" + $n), description}' "plugins/$n/.claude-plugin/plugin.json"
 done | jq -s '{name: "skills-collection", description: "Skills and plugins I use in Claude, synced from their upstream repos", owner: {name: "fureunoir"}, metadata: {version: "1.0.0"}, plugins: .}' > .claude-plugin/marketplace.json
+
+# Antigravity loads skills from the paths in ~/.gemini/config/skills.json (each scanned one level deep):
+# plugins/ catches a SKILL.md at a plugin root, plugins/*/skills the rest.
+if [ -d ~/.gemini/config ]; then
+  { echo "$PWD/plugins"; ls -d "$PWD"/plugins/*/skills; } | jq -R '{path: .}' | jq -s '{entries: .}' > ~/.gemini/config/skills.json
+fi
