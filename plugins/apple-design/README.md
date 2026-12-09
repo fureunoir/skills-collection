@@ -1,4 +1,6 @@
-# Apple Design Skill
+# Apple Design Skill (fork with a web build track)
+
+It adds a web build track, a token table with sources, a contrast checker, Brazilian Portuguese copy notes, and evaluation prompts. See [NOTICE.md](NOTICE.md) for what changed, the note on Apple's guideline text, and the items that are not verified here.
 
 An AI design reviewer grounded in Apple's Human Interface Guidelines, packaged as an agent skill.
 It audits and improves mobile and desktop UI, including layouts for the two-display iPhone Duo,
@@ -23,6 +25,21 @@ npx skills add dickwu/apple-design-skill -a claude-code   # install for one agen
 npx skills add dickwu/apple-design-skill -g               # user-wide instead of this project
 npx skills add dickwu/apple-design-skill --list           # show what would be installed
 npx skills update apple-design                            # pull the latest version later
+```
+
+### From the agent skills marketplace
+
+Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+Add the marketplace, then install `apple-design@apple-design-skill`.
+
+```bash
+# Codex
+codex plugin marketplace add dickwu/apple-design-skill
+codex plugin add apple-design@apple-design-skill
+
+# Claude Code
+claude plugin marketplace add dickwu/apple-design-skill
+claude plugin install apple-design@apple-design-skill
 ```
 
 ### Claude Code, by hand

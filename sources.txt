@@ -30,4 +30,5 @@ flutter-apply-architecture-best-practices flutter/agent-plugins                s
 flutter-fix-layout-issues   flutter/agent-plugins                skills/flutter-fix-layout-issues
 differential-review         trailofbits/skills                   plugins/differential-review
 supply-chain-risk-auditor   trailofbits/skills                   plugins/supply-chain-risk-auditor
+deslop                      davila7/claude-code-templates        cli-tool/components/skills/sentry/deslop
 ste80-humanizer             Dodaios/ste80-humanizer              .
