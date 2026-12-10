@@ -1,8 +1,11 @@
 #!/bin/sh
 # Pull every upstream from sources.txt into plugins/<name>/ and regenerate .claude-plugin/marketplace.json.
-# Usage: ./sync.sh [name]    then: git diff, commit, push. claude.ai syncs the marketplace from the repo.
+# Usage: ./sync.sh [--ipba] [name]    then: git diff, commit, push. claude.ai syncs the marketplace from the repo.
+# --ipba (ignore present but abandoned): a plugin whose upstream is gone keeps the copy we already have.
 set -eu
 cd "$(dirname "$0")"
+ipba=
+[ "${1:-}" = --ipba ] && { ipba=1; shift; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 [ -z "${1:-}" ] || grep -q "^$1[[:space:]]" sources.txt || { echo "unknown plugin: $1" >&2; exit 1; }
@@ -12,9 +15,13 @@ grep -v '^\s*#' sources.txt | while read -r name repo path; do
   [ -z "$name" ] && continue
   [ -n "${1:-}" ] && [ "$1" != "$name" ] && continue
   if [ "$repo" != - ]; then
-    [ -d "$tmp/$repo" ] || git clone -q --depth 1 "https://github.com/$repo" "$tmp/$repo"
+    [ -d "$tmp/$repo" ] || GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 "https://github.com/$repo" "$tmp/$repo" || true
     src="$tmp/$repo/$path"
-    [ -d "$src" ] || { echo "$name: $repo/$path not found upstream" >&2; exit 1; }
+    if [ ! -d "$src" ]; then
+      [ -n "$ipba" ] && [ -d "plugins/$name" ] || { echo "$name: $repo/$path not found upstream" >&2; exit 1; }
+      echo "$name: $repo is gone upstream, kept as it is" >&2
+      continue
+    fi
     # A plugin is copied as is; a bare skill folder is wrapped as plugins/<name>/skills/<name>/.
     if [ -f "$src/.claude-plugin/plugin.json" ]; then dst="plugins/$name"; else dst="plugins/$name/skills/$name"; fi
     mkdir -p "$dst"
